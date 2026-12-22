@@ -1,0 +1,8 @@
+# Tripwire runtime — only Flask; Meko calls use the Python standard library.
+Flask>=3.0
+
+# tests
+pytest>=8.0
+
+# optional: scripts/screenshot.py (headless Chromium). Not needed to run Tripwire.
+# playwright>=1.50

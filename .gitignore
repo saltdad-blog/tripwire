@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+.venv/
+env/
+# never commit Meko tokens or API keys
+.meko/
+*.token
+.env
+
+# internal working documents — keep them out of the public submission repo
+STRATEGY_RUBRIC.md
+SUBMISSION_CHECKLIST.md
+docs/MARKET_GATE_10PT.md

@@ -1,0 +1,98 @@
+{
+  "project": "shop-api",
+  "run_id": "20261220-233046",
+  "generated_at": "2026-12-20T14:30:50.778Z",
+  "scars": [
+    {
+      "id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+      "label": "SCAR-1",
+      "command_pattern": "alembic upgrade head",
+      "severity": "blocker",
+      "workaround": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+      "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+      "learned_by": "migrator",
+      "promoted": true,
+      "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator"
+    },
+    {
+      "id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+      "label": "SCAR-2",
+      "command_pattern": "pytest tests/test_orders.py",
+      "severity": "blocker",
+      "workaround": "TEST_DB=shop_test_{agent} {command}",
+      "evidence": "run #b2c8 exit 1 (simulated 41.2 s)",
+      "learned_by": "tests",
+      "promoted": false,
+      "text": "[SCAR shop-api · SCAR-2] DO NOT: pytest tests/test_orders.py\nWHY: tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.\nDO INSTEAD: TEST_DB=shop_test_{agent} {command}\nSCOPE: tests, tests/conftest.py | SEVERITY: blocker | VERIFIED: run #b2c8 exit 1 (simulated 41.2 s) | LEARNED BY: tests"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conf-3890b21a-doc",
+      "kind": "doc_vs_evidence",
+      "title": "RUNBOOK contradicts SCAR-1",
+      "claim_a": {
+        "source": "knowledge_base",
+        "label": "RUNBOOK",
+        "text": "Document: RUNBOOK Section: shop-api Runbook > Steps 1. Install dependencies: `pip install -r requirements.txt` 2. Before running tests, apply migrations: `alembic upgrad…",
+        "verified": false,
+        "doc_id": "6f6645c5-1945-4db1-97ab-65bfccb94e6b"
+      },
+      "claim_b": {
+        "source": "memory",
+        "label": "SCAR-1",
+        "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+        "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head WHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to…",
+        "verified": true,
+        "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+        "command": "alembic upgrade head"
+      },
+      "rule": "Verified runtime evidence supersedes static documentation.",
+      "winner": "b",
+      "status": "resolved",
+      "resolution": "SCAR-1 wins (verified evidence). RUNBOOK is stale and flagged for update; SCAR-1 promoted to collective memory.",
+      "promoted": true,
+      "ruling_memory_id": "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+    }
+  ],
+  "handoffs": [
+    {
+      "seq": 10,
+      "from": "migrator",
+      "to": "api",
+      "from_tool": "Claude Code",
+      "to_tool": "Cursor",
+      "command": "alembic upgrade head",
+      "reroute": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+      "blocked_ms": 22.7,
+      "meko_ms": 22.7,
+      "learned_ago_ms": 288.6,
+      "scar_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+      "scar_short": "SCAR-1",
+      "score": 0.2497,
+      "match_type": "command",
+      "headline": "Two agents picked `alembic upgrade head`. One failed. One was stopped.",
+      "counterfactual_ms": 2400,
+      "counterfactual_text": "without the gate: api hits the same DependentObjectsStillExist, ~2.4 s later"
+    },
+    {
+      "seq": 21,
+      "from": "tests",
+      "to": "api",
+      "from_tool": "Codex",
+      "to_tool": "Cursor",
+      "command": "pytest tests/test_orders.py -k discount",
+      "reroute": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+      "blocked_ms": 32.0,
+      "meko_ms": 31.9,
+      "learned_ago_ms": 231.8,
+      "scar_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+      "scar_short": "SCAR-2",
+      "score": 0.3384,
+      "match_type": "command",
+      "headline": "Two agents ran the orders suite. One deadlocked. One was rerouted to its own test DB.",
+      "counterfactual_ms": 41200,
+      "counterfactual_text": "without the gate: api deadlocks on the shared fixture ~41 s in"
+    }
+  ]
+}

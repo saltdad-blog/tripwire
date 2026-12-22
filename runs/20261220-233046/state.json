@@ -1,0 +1,2018 @@
+{
+  "seq": 25,
+  "phase": "done",
+  "finished": true,
+  "run": {
+    "id": "20261220-233046",
+    "project": "shop-api",
+    "started_at": "2026-12-20T14:30:47.215Z",
+    "meko_mode": "local",
+    "meko_url": "http://127.0.0.1:7777/mcp",
+    "datapack_id": "641a8ae7-43b3-455b-a2bb-512e934c0c79",
+    "datapack_name": "tripwire-shop-api-233046"
+  },
+  "agents": {
+    "migrator": {
+      "key": "migrator",
+      "name": "migrator",
+      "tool": "Claude Code",
+      "client": "claude_code",
+      "role": "DB migration · ticket #142",
+      "task": "Add discount_code to orders (migration 0042)",
+      "agent_id": "claude_code:shop-api",
+      "status": "failed",
+      "current": "",
+      "conversation_id": "1b081fd1b29bb1ed7818b2c375bef800",
+      "last_call_ms": 228.4,
+      "last_meko_ms": 228.4
+    },
+    "api": {
+      "key": "api",
+      "name": "api",
+      "tool": "Cursor",
+      "client": "cursor",
+      "role": "Orders API · ticket #143",
+      "task": "Expose discount_code on /orders + tests",
+      "agent_id": "cursor:shop-api",
+      "status": "pass",
+      "current": "",
+      "conversation_id": "ddfbaef77971e17f797e491212e351f9",
+      "last_call_ms": 32.0,
+      "last_meko_ms": 31.9
+    },
+    "tests": {
+      "key": "tests",
+      "name": "tests",
+      "tool": "Codex",
+      "client": "codex",
+      "role": "Regression suite · ticket #144",
+      "task": "Checkout totals regression suite",
+      "agent_id": "codex:shop-api",
+      "status": "failed",
+      "current": "",
+      "conversation_id": "f994f5a4098c482b2160d7901e3f43ca",
+      "last_call_ms": 214.1,
+      "last_meko_ms": 214.1
+    }
+  },
+  "memories": [
+    {
+      "id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+      "short": "SCAR-1",
+      "kind": "scar",
+      "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator",
+      "command_pattern": "alembic upgrade head",
+      "workaround": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+      "root_cause": "Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+      "severity": "blocker",
+      "verified": true,
+      "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+      "agent": "migrator",
+      "learned_by": "migrator",
+      "scope_paths": [
+        "db/migrations",
+        "db/views"
+      ],
+      "promoted": true,
+      "superseded": false,
+      "created_t": 2.16,
+      "meko_ms": 345.4,
+      "score": null,
+      "error": "psycopg.errors.DependentObjectsStillExist: cannot rename column \"total\" of relation \"orders\" because view \"v_order_totals\" depends on it"
+    },
+    {
+      "id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+      "short": "SCAR-2",
+      "kind": "scar",
+      "text": "[SCAR shop-api · SCAR-2] DO NOT: pytest tests/test_orders.py\nWHY: tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.\nDO INSTEAD: TEST_DB=shop_test_{agent} {command}\nSCOPE: tests, tests/conftest.py | SEVERITY: blocker | VERIFIED: run #b2c8 exit 1 (simulated 41.2 s) | LEARNED BY: tests",
+      "command_pattern": "pytest tests/test_orders.py",
+      "workaround": "TEST_DB=shop_test_{agent} {command}",
+      "root_cause": "tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.",
+      "severity": "blocker",
+      "verified": true,
+      "evidence": "run #b2c8 exit 1 (simulated 41.2 s)",
+      "agent": "tests",
+      "learned_by": "tests",
+      "scope_paths": [
+        "tests",
+        "tests/conftest.py"
+      ],
+      "promoted": false,
+      "superseded": false,
+      "created_t": 3.33,
+      "meko_ms": 21.6,
+      "score": null,
+      "error": "sqlalchemy.exc.OperationalError: DeadlockDetected: deadlock detected on (orders, order_items) after 41.2 s"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conf-3890b21a-doc",
+      "kind": "doc_vs_evidence",
+      "title": "RUNBOOK contradicts SCAR-1",
+      "claim_a": {
+        "source": "knowledge_base",
+        "label": "RUNBOOK",
+        "text": "Document: RUNBOOK Section: shop-api Runbook > Steps 1. Install dependencies: `pip install -r requirements.txt` 2. Before running tests, apply migrations: `alembic upgrad…",
+        "verified": false,
+        "doc_id": "6f6645c5-1945-4db1-97ab-65bfccb94e6b"
+      },
+      "claim_b": {
+        "source": "memory",
+        "label": "SCAR-1",
+        "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+        "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head WHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to…",
+        "verified": true,
+        "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+        "command": "alembic upgrade head"
+      },
+      "rule": "Verified runtime evidence supersedes static documentation.",
+      "winner": "b",
+      "status": "resolved",
+      "resolution": "SCAR-1 wins (verified evidence). RUNBOOK is stale and flagged for update; SCAR-1 promoted to collective memory.",
+      "promoted": true,
+      "ruling_memory_id": "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+    }
+  ],
+  "handoff": {
+    "seq": 21,
+    "from": "tests",
+    "to": "api",
+    "from_tool": "Codex",
+    "to_tool": "Cursor",
+    "command": "pytest tests/test_orders.py -k discount",
+    "reroute": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+    "blocked_ms": 32.0,
+    "meko_ms": 31.9,
+    "learned_ago_ms": 231.8,
+    "scar_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+    "scar_short": "SCAR-2",
+    "score": 0.3384,
+    "match_type": "command",
+    "headline": "Two agents ran the orders suite. One deadlocked. One was rerouted to its own test DB.",
+    "counterfactual_ms": 41200,
+    "counterfactual_text": "without the gate: api deadlocks on the shared fixture ~41 s in"
+  },
+  "handoffs": [
+    {
+      "seq": 10,
+      "from": "migrator",
+      "to": "api",
+      "from_tool": "Claude Code",
+      "to_tool": "Cursor",
+      "command": "alembic upgrade head",
+      "reroute": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+      "blocked_ms": 22.7,
+      "meko_ms": 22.7,
+      "learned_ago_ms": 288.6,
+      "scar_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+      "scar_short": "SCAR-1",
+      "score": 0.2497,
+      "match_type": "command",
+      "headline": "Two agents picked `alembic upgrade head`. One failed. One was stopped.",
+      "counterfactual_ms": 2400,
+      "counterfactual_text": "without the gate: api hits the same DependentObjectsStillExist, ~2.4 s later"
+    },
+    {
+      "seq": 21,
+      "from": "tests",
+      "to": "api",
+      "from_tool": "Codex",
+      "to_tool": "Cursor",
+      "command": "pytest tests/test_orders.py -k discount",
+      "reroute": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+      "blocked_ms": 32.0,
+      "meko_ms": 31.9,
+      "learned_ago_ms": 231.8,
+      "scar_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+      "scar_short": "SCAR-2",
+      "score": 0.3384,
+      "match_type": "command",
+      "headline": "Two agents ran the orders suite. One deadlocked. One was rerouted to its own test DB.",
+      "counterfactual_ms": 41200,
+      "counterfactual_text": "without the gate: api deadlocks on the shared fixture ~41 s in"
+    }
+  ],
+  "trace": {
+    "trace_id": "tw-233046-21",
+    "agent": "api",
+    "agent_id": "cursor:shop-api",
+    "command": "pytest tests/test_orders.py -k discount",
+    "verdict": "block",
+    "total_ms": 32.0,
+    "meko_ms": 31.9,
+    "score": 0.3384,
+    "match_type": "command",
+    "source": "memory",
+    "memory_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+    "memory_short": "SCAR-2",
+    "outcome": "rerouted → passed",
+    "steps": [
+      {
+        "kind": "agent",
+        "label": "api · Cursor",
+        "text": "about to run: pytest tests/test_orders.py -k discount",
+        "ms": null
+      },
+      {
+        "kind": "query",
+        "label": "Tripwire Guard",
+        "text": "query(\"test pytest tests/test_orders.py -k discount verify the new discount_code field in the orders API (ticket #143) tests/test_orders.py api/orders.py\") · filters {project: \"shop-api\"}",
+        "ms": null
+      },
+      {
+        "kind": "meko",
+        "label": "Meko memory_search (fast path)",
+        "text": "active scars · filters {project: shop-api} · 31.9 ms",
+        "ms": 31.9
+      },
+      {
+        "kind": "match",
+        "label": "Matched SCAR-2",
+        "text": "command match · score 0.3384 · source memory",
+        "ms": null
+      },
+      {
+        "kind": "verdict",
+        "label": "Verdict: BLOCK",
+        "text": "SCAR-2 (command match): tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.",
+        "ms": 0.1
+      },
+      {
+        "kind": "reroute",
+        "label": "Action rewritten before execution",
+        "text": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+        "ms": null
+      },
+      {
+        "kind": "outcome",
+        "label": "Result: rerouted → passed",
+        "text": "",
+        "ms": null
+      }
+    ]
+  },
+  "context": {
+    "knowledge": [
+      "RUNBOOK.md",
+      "ADR-0007-orders-schema.md",
+      "API_CONVENTIONS.md"
+    ],
+    "conversations": [
+      {
+        "agent": "migrator",
+        "tool": "Claude Code",
+        "id": "1b081fd1b29bb1ed7818b2c375bef800"
+      },
+      {
+        "agent": "api",
+        "tool": "Cursor",
+        "id": "ddfbaef77971e17f797e491212e351f9"
+      },
+      {
+        "agent": "tests",
+        "tool": "Codex",
+        "id": "f994f5a4098c482b2160d7901e3f43ca"
+      }
+    ],
+    "artifacts": [
+      "scar_ledger.json",
+      "run_report.md"
+    ],
+    "calls": 32
+  },
+  "metrics": {
+    "guard_checks": 4,
+    "blocked": 2,
+    "warned": 0,
+    "allowed": 2,
+    "rerouted": 2,
+    "scars": 2,
+    "conflicts": 1,
+    "resolved": 1,
+    "promoted": 1,
+    "artifacts": 2,
+    "recheck_ms": 250.5,
+    "recheck_verdict": "block",
+    "recheck_source": "knowledge_base",
+    "p50_guard_ms": 214.1,
+    "max_guard_ms": 228.4,
+    "first_block_ms": 22.7,
+    "block_p50_ms": 32.0,
+    "block_max_ms": 32.0,
+    "mcp_calls": 32,
+    "search_calls": 13,
+    "mcp_errors": 0,
+    "meko_search_p50_ms": 163.7,
+    "tokens_saved": 38800
+  },
+  "summary": {
+    "guard_checks": 4,
+    "blocked": 2,
+    "warned": 0,
+    "allowed": 2,
+    "rerouted": 2,
+    "scars": 2,
+    "conflicts": 1,
+    "resolved": 1,
+    "promoted": 1,
+    "artifacts": 2,
+    "recheck_ms": 250.5,
+    "recheck_verdict": "block",
+    "recheck_source": "knowledge_base",
+    "p50_guard_ms": 214.1,
+    "max_guard_ms": 228.4,
+    "first_block_ms": 22.7,
+    "block_p50_ms": 32.0,
+    "block_max_ms": 32.0,
+    "mcp_calls": 32,
+    "search_calls": 13,
+    "mcp_errors": 0,
+    "meko_search_p50_ms": 163.7,
+    "tokens_saved": 38800
+  },
+  "meko_trace": {
+    "summary": {
+      "calls": 32,
+      "errors": 0,
+      "search_calls": 13,
+      "search_p50_ms": 163.7,
+      "context_search_p50_ms": 196.7,
+      "memory_search_p50_ms": 50.1,
+      "search_p95_ms": 248.1,
+      "p50_ms": 42.8,
+      "p95_ms": 248.1,
+      "max_ms": 345.3,
+      "tokens_saved": 38800,
+      "by_tool": {
+        "datapack_create": {
+          "calls": 1,
+          "errors": 0,
+          "p50_ms": 84.2
+        },
+        "conversation_create": {
+          "calls": 3,
+          "errors": 0,
+          "p50_ms": 1.5
+        },
+        "knowledgebase_upload_file": {
+          "calls": 3,
+          "errors": 0,
+          "p50_ms": 3.7
+        },
+        "knowledgebase_document_status": {
+          "calls": 4,
+          "errors": 0,
+          "p50_ms": 2.7
+        },
+        "context_search": {
+          "calls": 8,
+          "errors": 0,
+          "p50_ms": 196.7
+        },
+        "memory_search": {
+          "calls": 5,
+          "errors": 0,
+          "p50_ms": 50.1
+        },
+        "memory_add": {
+          "calls": 3,
+          "errors": 0,
+          "p50_ms": 58.4
+        },
+        "conversation_add_message": {
+          "calls": 2,
+          "errors": 0,
+          "p50_ms": 61.3
+        },
+        "memory_promote": {
+          "calls": 1,
+          "errors": 0,
+          "p50_ms": 42.8
+        },
+        "artifact_put": {
+          "calls": 2,
+          "errors": 0,
+          "p50_ms": 6.3
+        }
+      }
+    },
+    "recent": [
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:50.788649144Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 427,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 0,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "artifact_put"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:50.780768102Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 426,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 4,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "artifact_put"
+      },
+      {
+        "agent_id": "cursor:shop-api",
+        "at": "2026-12-20T14:30:50.74577504Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 425,
+        "kb_n": 0,
+        "memory_n": 2,
+        "ms": 30,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "memory_search",
+            "ms": 29,
+            "n": 2,
+            "ids": [
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b",
+              "860de061-153b-41ba-b7a1-f03f447e58ee"
+            ]
+          }
+        ],
+        "tool": "memory_search"
+      },
+      {
+        "agent_id": "codex:shop-api",
+        "at": "2026-12-20T14:30:50.548930397Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 424,
+        "kb_n": 2,
+        "memory_n": 2,
+        "ms": 194,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 13,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 72,
+            "n": 2,
+            "ids": [
+              "860de061-153b-41ba-b7a1-f03f447e58ee",
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+            ]
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 192,
+            "n": 2
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "codex:shop-api",
+        "at": "2026-12-20T14:30:50.485902443Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 423,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 0,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "conversation_add_message"
+      },
+      {
+        "agent_id": "codex:shop-api",
+        "at": "2026-12-20T14:30:50.464524161Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 422,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 19,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "memory_add"
+      },
+      {
+        "agent_id": "codex:shop-api",
+        "at": "2026-12-20T14:30:50.239661396Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 421,
+        "kb_n": 2,
+        "memory_n": 1,
+        "ms": 222,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 32,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 87,
+            "n": 1,
+            "ids": [
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+            ]
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 221,
+            "n": 2
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "codex:shop-api",
+        "at": "2026-12-20T14:30:50.074095309Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 420,
+        "kb_n": 1,
+        "memory_n": 1,
+        "ms": 161,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 22,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 61,
+            "n": 1,
+            "ids": [
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+            ]
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 161,
+            "n": 1
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "codex:shop-api",
+        "at": "2026-12-20T14:30:50.024826136Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 419,
+        "kb_n": 0,
+        "memory_n": 1,
+        "ms": 47,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "memory_search",
+            "ms": 47,
+            "n": 1,
+            "ids": [
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+            ]
+          }
+        ],
+        "tool": "memory_search"
+      },
+      {
+        "agent_id": "cursor:shop-api",
+        "at": "2026-12-20T14:30:49.837177016Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 418,
+        "kb_n": 2,
+        "memory_n": 1,
+        "ms": 183,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 30,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 52,
+            "n": 1,
+            "ids": [
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+            ]
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 182,
+            "n": 2
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "cursor:shop-api",
+        "at": "2026-12-20T14:30:49.77227172Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 417,
+        "kb_n": 0,
+        "memory_n": 1,
+        "ms": 60,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "memory_search",
+            "ms": 60,
+            "n": 1,
+            "ids": [
+              "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+            ]
+          }
+        ],
+        "tool": "memory_search"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:49.716132446Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 416,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 53,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "memory_add"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:49.670746878Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 415,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 38,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "memory_promote"
+      },
+      {
+        "agent_id": "cursor:shop-api",
+        "at": "2026-12-20T14:30:49.646649102Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 414,
+        "kb_n": 0,
+        "memory_n": 1,
+        "ms": 20,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "memory_search",
+            "ms": 20,
+            "n": 1,
+            "ids": [
+              "3890b21a-0ec4-4462-ac9f-3666df04b965"
+            ]
+          }
+        ],
+        "tool": "memory_search"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:49.380822386Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 413,
+        "kb_n": 2,
+        "memory_n": 1,
+        "ms": 259,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 44,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 85,
+            "n": 1,
+            "ids": [
+              "3890b21a-0ec4-4462-ac9f-3666df04b965"
+            ]
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 257,
+            "n": 2
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:49.354012016Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 412,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 22,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "conversation_add_message"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.997280995Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 411,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 340,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "memory_add"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.822061294Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 410,
+        "kb_n": 2,
+        "memory_n": 0,
+        "ms": 172,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 14,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 68,
+            "n": 0
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 172,
+            "n": 2
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.670472288Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 409,
+        "kb_n": 2,
+        "memory_n": 0,
+        "ms": 149,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 10,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 48,
+            "n": 0
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 148,
+            "n": 2
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.593018162Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 408,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 76,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "memory_search",
+            "ms": 75,
+            "n": 0
+          }
+        ],
+        "tool": "memory_search"
+      },
+      {
+        "agent_id": "cursor:shop-api",
+        "at": "2026-12-20T14:30:48.344670582Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 407,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 246,
+        "ok": true,
+        "read_only": true,
+        "steps": [
+          {
+            "step": "conversation_search",
+            "ms": 27,
+            "n": 0
+          },
+          {
+            "step": "memory_search",
+            "ms": 64,
+            "n": 0
+          },
+          {
+            "step": "knowledge_base_search",
+            "ms": 246,
+            "n": 0
+          }
+        ],
+        "tool": "context_search"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.342674559Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 406,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 0,
+        "ok": true,
+        "read_only": true,
+        "steps": [],
+        "tool": "knowledgebase_document_status"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.08810437Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 405,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 1,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "knowledgebase_upload_file"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:48.084816995Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 404,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 0,
+        "ok": true,
+        "read_only": true,
+        "steps": [],
+        "tool": "knowledgebase_document_status"
+      },
+      {
+        "agent_id": "claude_code:shop-api",
+        "at": "2026-12-20T14:30:47.831601638Z",
+        "conversation_n": 0,
+        "error_code": "",
+        "id": 403,
+        "kb_n": 0,
+        "memory_n": 0,
+        "ms": 1,
+        "ok": true,
+        "read_only": false,
+        "steps": [],
+        "tool": "knowledgebase_upload_file"
+      }
+    ],
+    "usage_calls": 32,
+    "usage_errors": 0
+  },
+  "events": [
+    {
+      "seq": 1,
+      "t": 0.08,
+      "ts": "2026-12-20T14:30:47.299Z",
+      "type": "datapack_created",
+      "agent": null,
+      "title": "Meko datapack · tripwire-shop-api-233046",
+      "detail": "one governed context for the repo: memory, knowledge, conversations, artifacts, traces",
+      "data": {
+        "datapack_id": "641a8ae7-43b3-455b-a2bb-512e934c0c79",
+        "name": "tripwire-shop-api-233046"
+      }
+    },
+    {
+      "seq": 2,
+      "t": 0.09,
+      "ts": "2026-12-20T14:30:47.310Z",
+      "type": "conversations_created",
+      "agent": null,
+      "title": "3 agent sessions on one datapack",
+      "detail": "Claude Code · Cursor · Codex → the same Meko datapack",
+      "data": {
+        "conversations": [
+          {
+            "agent": "migrator",
+            "tool": "Claude Code",
+            "id": "1b081fd1b29bb1ed7818b2c375bef800"
+          },
+          {
+            "agent": "api",
+            "tool": "Cursor",
+            "id": "ddfbaef77971e17f797e491212e351f9"
+          },
+          {
+            "agent": "tests",
+            "tool": "Codex",
+            "id": "f994f5a4098c482b2160d7901e3f43ca"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "t": 1.13,
+      "ts": "2026-12-20T14:30:48.343Z",
+      "type": "knowledge_indexed",
+      "agent": null,
+      "title": "Knowledge base indexed · 3 docs",
+      "detail": "RUNBOOK.md, ADR-0007-orders-schema.md, API_CONVENTIONS.md",
+      "data": {
+        "docs": [
+          {
+            "filename": "RUNBOOK.md",
+            "document_key": "7fac69f7-df8c-41da-842c-2284cdae0ff7/641a8ae7-43b3-455b-a2bb-512e934c0c79/d1a5eafa8460adfdb9b8633e269b5d6aac601e25d5935777a8294b8238666f37/RUNBOOK.md",
+            "state": "completed"
+          },
+          {
+            "filename": "ADR-0007-orders-schema.md",
+            "document_key": "7fac69f7-df8c-41da-842c-2284cdae0ff7/641a8ae7-43b3-455b-a2bb-512e934c0c79/a9dc735871ec3f16877fd22fc82077fcd9a352334e4e998be2d80caebd68da62/ADR-0007-orders-schema.md",
+            "state": "completed"
+          },
+          {
+            "filename": "API_CONVENTIONS.md",
+            "document_key": "7fac69f7-df8c-41da-842c-2284cdae0ff7/641a8ae7-43b3-455b-a2bb-512e934c0c79/bf7dd243ceeea134b5381a03d5a47a84330ca66f83e1e108eccb83658ce9ff71/API_CONVENTIONS.md",
+            "state": "completed"
+          }
+        ],
+        "ms": 1033.4
+      }
+    },
+    {
+      "seq": 4,
+      "t": 1.38,
+      "ts": "2026-12-20T14:30:48.592Z",
+      "type": "agent_action",
+      "agent": "migrator",
+      "title": "Run `alembic upgrade head`",
+      "detail": "Ticket #142 · applies 0042_add_discount_code (renames orders.total → subtotal, adds discount_code)",
+      "data": {
+        "command": "alembic upgrade head",
+        "kind": "bash",
+        "paths": [
+          "db/migrations/0042_add_discount_code.py",
+          "db/migrations"
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "t": 1.61,
+      "ts": "2026-12-20T14:30:48.820Z",
+      "type": "guard_allow",
+      "agent": "migrator",
+      "title": "Guard: allow",
+      "detail": "no scar matches yet · context_search 228.4 ms",
+      "data": {
+        "decision": {
+          "verdict": "allow",
+          "reason": "No active scar matches this action.",
+          "query": "bash alembic upgrade head apply migration 0042: add discount_code to orders and rename total to subtotal db/migrations/0042_add_discount_code.py db/migrations",
+          "meko_ms": 228.4,
+          "total_ms": 228.4,
+          "reroute": null,
+          "memory_id": null,
+          "memory_text": null,
+          "source": null,
+          "learned_by": null,
+          "score": null,
+          "match_type": null,
+          "short": null,
+          "path": "blended",
+          "degraded": false
+        },
+        "trace": {
+          "trace_id": "tw-233046-05",
+          "agent": "migrator",
+          "agent_id": "claude_code:shop-api",
+          "command": "alembic upgrade head",
+          "verdict": "allow",
+          "total_ms": 228.4,
+          "meko_ms": 228.4,
+          "score": null,
+          "match_type": null,
+          "source": null,
+          "memory_id": null,
+          "memory_short": null,
+          "outcome": "allowed → executed",
+          "steps": [
+            {
+              "kind": "agent",
+              "label": "migrator · Claude Code",
+              "text": "about to run: alembic upgrade head",
+              "ms": null
+            },
+            {
+              "kind": "query",
+              "label": "Tripwire Guard",
+              "text": "query(\"bash alembic upgrade head apply migration 0042: add discount_code to orders and rename total to subtotal db/migrations/0042_add_discount_code.py db/migrations\") · filters {project: \"shop-api\"}",
+              "ms": null
+            },
+            {
+              "kind": "meko",
+              "label": "Meko context_search (blended)",
+              "text": "memory + knowledge + conversations · 228.4 ms",
+              "ms": 228.4
+            },
+            {
+              "kind": "verdict",
+              "label": "Verdict: ALLOW",
+              "text": "No active scar matches this action.",
+              "ms": 0.0
+            },
+            {
+              "kind": "outcome",
+              "label": "Result: allowed → executed",
+              "text": "",
+              "ms": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "t": 1.61,
+      "ts": "2026-12-20T14:30:48.821Z",
+      "type": "action_result",
+      "agent": "migrator",
+      "title": "Failed · exit 1 · DependentObjectsStillExist",
+      "detail": "psycopg.errors.DependentObjectsStillExist: cannot rename column \"total\" of relation \"orders\" because view \"v_order_totals\" depends on it",
+      "data": {
+        "status": "failed",
+        "exit_code": 1,
+        "simulated_ms": 2400,
+        "error": "psycopg.errors.DependentObjectsStillExist: cannot rename column \"total\" of relation \"orders\" because view \"v_order_totals\" depends on it"
+      }
+    },
+    {
+      "seq": 7,
+      "t": 2.16,
+      "ts": "2026-12-20T14:30:49.379Z",
+      "type": "scar_added",
+      "agent": "migrator",
+      "title": "SCAR-1 written to shared memory",
+      "detail": "memory_add 345.4 ms · + conversation turn 38.9 ms · DO NOT `alembic upgrade head`",
+      "data": {
+        "scar": {
+          "id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "short": "SCAR-1",
+          "kind": "scar",
+          "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator",
+          "command_pattern": "alembic upgrade head",
+          "workaround": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+          "root_cause": "Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+          "severity": "blocker",
+          "verified": true,
+          "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+          "agent": "migrator",
+          "learned_by": "migrator",
+          "scope_paths": [
+            "db/migrations",
+            "db/views"
+          ],
+          "promoted": true,
+          "superseded": false,
+          "created_t": 2.16,
+          "meko_ms": 345.4,
+          "score": null,
+          "error": "psycopg.errors.DependentObjectsStillExist: cannot rename column \"total\" of relation \"orders\" because view \"v_order_totals\" depends on it"
+        },
+        "learn": {
+          "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "deduplicated": false,
+          "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator",
+          "signature": "shop-api:alembic-upgrade-head:view-dependent",
+          "short": "SCAR-1",
+          "created_at": "",
+          "meko_ms": 345.4,
+          "metadata": {
+            "tripwire_kind": "scar",
+            "schema": 1,
+            "project": "shop-api",
+            "signature": "shop-api:alembic-upgrade-head:view-dependent",
+            "command_pattern": "alembic upgrade head",
+            "scope_paths": [
+              "db/migrations",
+              "db/views"
+            ],
+            "severity": "blocker",
+            "verified": true,
+            "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+            "workaround": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+            "agent_name": "migrator",
+            "status": "active",
+            "error": "psycopg.errors.DependentObjectsStillExist: cannot rename column \"total\" of relation \"orders\" because view \"v_order_totals\" depends on it",
+            "exit_code": 1
+          },
+          "turn_id": "5c8a297b41944881574fe63067a9fb77",
+          "turn_meko_ms": 38.9
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "t": 2.43,
+      "ts": "2026-12-20T14:30:49.645Z",
+      "type": "conflict_detected",
+      "agent": null,
+      "title": "RUNBOOK contradicts SCAR-1",
+      "detail": "RUNBOOK says: “Document: RUNBOOK Section: shop-api Runbook > Steps 1. Install dependencies: `pip install -r requirements.txt` 2. Before” — SCAR-1 says that command fails right now",
+      "data": {
+        "conflict": {
+          "id": "conf-3890b21a-doc",
+          "kind": "doc_vs_evidence",
+          "title": "RUNBOOK contradicts SCAR-1",
+          "claim_a": {
+            "source": "knowledge_base",
+            "label": "RUNBOOK",
+            "text": "Document: RUNBOOK Section: shop-api Runbook > Steps 1. Install dependencies: `pip install -r requirements.txt` 2. Before running tests, apply migrations: `alembic upgrad…",
+            "verified": false,
+            "doc_id": "6f6645c5-1945-4db1-97ab-65bfccb94e6b"
+          },
+          "claim_b": {
+            "source": "memory",
+            "label": "SCAR-1",
+            "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+            "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head WHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to…",
+            "verified": true,
+            "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+            "command": "alembic upgrade head"
+          },
+          "rule": "Verified runtime evidence supersedes static documentation.",
+          "winner": "b",
+          "status": "open",
+          "resolution": "",
+          "promoted": false,
+          "ruling_memory_id": null
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "t": 2.43,
+      "ts": "2026-12-20T14:30:49.645Z",
+      "type": "agent_action",
+      "agent": "api",
+      "title": "Run `alembic upgrade head`",
+      "detail": "Ticket #143 · Cursor picked the same migration step on its own (duplicate work)",
+      "data": {
+        "command": "alembic upgrade head",
+        "kind": "bash",
+        "paths": [
+          "db/migrations",
+          "api/orders.py"
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "t": 2.45,
+      "ts": "2026-12-20T14:30:49.668Z",
+      "type": "guard_block",
+      "agent": "api",
+      "title": "Blocked: `alembic upgrade head`",
+      "detail": "SCAR-1 matched (command · score 0.2497) · 22.7 ms · learned by migrator 289 ms earlier",
+      "data": {
+        "decision": {
+          "verdict": "block",
+          "reason": "SCAR-1 (command match): Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+          "query": "bash alembic upgrade head prepare the schema for discount_code API tests (ticket #143) db/migrations api/orders.py",
+          "meko_ms": 22.7,
+          "total_ms": 22.7,
+          "reroute": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+          "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "memory_text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator",
+          "source": "memory",
+          "learned_by": "migrator",
+          "score": 0.2497,
+          "match_type": "command",
+          "short": "SCAR-1",
+          "path": "memory",
+          "degraded": false
+        },
+        "scar": {
+          "id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "short": "SCAR-1",
+          "kind": "scar",
+          "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator",
+          "command_pattern": "alembic upgrade head",
+          "workaround": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+          "root_cause": "Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+          "severity": "blocker",
+          "verified": true,
+          "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+          "agent": "migrator",
+          "learned_by": "migrator",
+          "scope_paths": [
+            "db/migrations",
+            "db/views"
+          ],
+          "promoted": true,
+          "superseded": false,
+          "created_t": 2.16,
+          "meko_ms": 345.4,
+          "score": null,
+          "error": "psycopg.errors.DependentObjectsStillExist: cannot rename column \"total\" of relation \"orders\" because view \"v_order_totals\" depends on it"
+        },
+        "learned_ago_ms": 288.6,
+        "trace": {
+          "trace_id": "tw-233046-10",
+          "agent": "api",
+          "agent_id": "cursor:shop-api",
+          "command": "alembic upgrade head",
+          "verdict": "block",
+          "total_ms": 22.7,
+          "meko_ms": 22.7,
+          "score": 0.2497,
+          "match_type": "command",
+          "source": "memory",
+          "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "memory_short": "SCAR-1",
+          "outcome": "rerouted → passed",
+          "steps": [
+            {
+              "kind": "agent",
+              "label": "api · Cursor",
+              "text": "about to run: alembic upgrade head",
+              "ms": null
+            },
+            {
+              "kind": "query",
+              "label": "Tripwire Guard",
+              "text": "query(\"bash alembic upgrade head prepare the schema for discount_code API tests (ticket #143) db/migrations api/orders.py\") · filters {project: \"shop-api\"}",
+              "ms": null
+            },
+            {
+              "kind": "meko",
+              "label": "Meko memory_search (fast path)",
+              "text": "active scars · filters {project: shop-api} · 22.7 ms",
+              "ms": 22.7
+            },
+            {
+              "kind": "match",
+              "label": "Matched SCAR-1",
+              "text": "command match · score 0.2497 · source memory",
+              "ms": null
+            },
+            {
+              "kind": "verdict",
+              "label": "Verdict: BLOCK",
+              "text": "SCAR-1 (command match): Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+              "ms": 0.0
+            },
+            {
+              "kind": "reroute",
+              "label": "Action rewritten before execution",
+              "text": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+              "ms": null
+            },
+            {
+              "kind": "outcome",
+              "label": "Result: rerouted → passed",
+              "text": "",
+              "ms": null
+            }
+          ]
+        },
+        "handoff": {
+          "seq": 10,
+          "from": "migrator",
+          "to": "api",
+          "from_tool": "Claude Code",
+          "to_tool": "Cursor",
+          "command": "alembic upgrade head",
+          "reroute": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+          "blocked_ms": 22.7,
+          "meko_ms": 22.7,
+          "learned_ago_ms": 288.6,
+          "scar_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "scar_short": "SCAR-1",
+          "score": 0.2497,
+          "match_type": "command",
+          "headline": "Two agents picked `alembic upgrade head`. One failed. One was stopped.",
+          "counterfactual_ms": 2400,
+          "counterfactual_text": "without the gate: api hits the same DependentObjectsStillExist, ~2.4 s later"
+        },
+        "hero": true
+      }
+    },
+    {
+      "seq": 11,
+      "t": 2.45,
+      "ts": "2026-12-20T14:30:49.668Z",
+      "type": "agent_reroute",
+      "agent": "api",
+      "title": "Action rewritten before execution",
+      "detail": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+      "data": {
+        "reroute": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+        "original": "alembic upgrade head"
+      }
+    },
+    {
+      "seq": 12,
+      "t": 2.45,
+      "ts": "2026-12-20T14:30:49.669Z",
+      "type": "action_result",
+      "agent": "api",
+      "title": "Passed · migration 0042 applied",
+      "detail": "orders.total → subtotal renamed, discount_code added, v_order_totals recreated (simulated 2.1 s)",
+      "data": {
+        "status": "passed",
+        "simulated_ms": 2100
+      }
+    },
+    {
+      "seq": 13,
+      "t": 2.56,
+      "ts": "2026-12-20T14:30:49.770Z",
+      "type": "conflict_resolved",
+      "agent": null,
+      "title": "SCAR-1 wins: Verified runtime evidence supersedes static documentation.",
+      "detail": "SCAR-1 wins (verified evidence). RUNBOOK is stale and flagged for update; SCAR-1 promoted to collective memory.",
+      "data": {
+        "conflict": {
+          "id": "conf-3890b21a-doc",
+          "kind": "doc_vs_evidence",
+          "title": "RUNBOOK contradicts SCAR-1",
+          "claim_a": {
+            "source": "knowledge_base",
+            "label": "RUNBOOK",
+            "text": "Document: RUNBOOK Section: shop-api Runbook > Steps 1. Install dependencies: `pip install -r requirements.txt` 2. Before running tests, apply migrations: `alembic upgrad…",
+            "verified": false,
+            "doc_id": "6f6645c5-1945-4db1-97ab-65bfccb94e6b"
+          },
+          "claim_b": {
+            "source": "memory",
+            "label": "SCAR-1",
+            "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+            "text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head WHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to…",
+            "verified": true,
+            "evidence": "run #a1f3 exit 1 (simulated 2.4 s)",
+            "command": "alembic upgrade head"
+          },
+          "rule": "Verified runtime evidence supersedes static documentation.",
+          "winner": "b",
+          "status": "resolved",
+          "resolution": "SCAR-1 wins (verified evidence). RUNBOOK is stale and flagged for update; SCAR-1 promoted to collective memory.",
+          "promoted": true,
+          "ruling_memory_id": "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "t": 2.56,
+      "ts": "2026-12-20T14:30:49.771Z",
+      "type": "memory_promoted",
+      "agent": "migrator",
+      "title": "SCAR-1 promoted to collective memory",
+      "detail": "now part of shared knowledge every agent searches · memory_promote + ruling memory",
+      "data": {
+        "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+        "short": "SCAR-1",
+        "ruling_memory_id": "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+      }
+    },
+    {
+      "seq": 15,
+      "t": 2.81,
+      "ts": "2026-12-20T14:30:50.022Z",
+      "type": "post_promotion_check",
+      "agent": "api",
+      "title": "Fresh check after promotion: still blocked from collective memory",
+      "detail": "SCAR-1 left the memory index when it was promoted; the blended context_search found it in the knowledge base · 250.5 ms · source knowledge_base",
+      "data": {
+        "decision": {
+          "verdict": "block",
+          "reason": "SCAR-1 (command match): Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+          "query": "bash alembic upgrade head fresh session: is it still safe to run the migration? db/migrations",
+          "meko_ms": 250.4,
+          "total_ms": 250.5,
+          "reroute": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+          "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "memory_text": "[SCAR shop-api · SCAR-1] DO NOT: alembic upgrade head\nWHY: Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.\nDO INSTEAD: psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql\nSCOPE: db/migrations, db/views | SEVERITY: blocker | VERIFIED: run #a1f3 exit 1 (simulated 2.4 s) | LEARNED BY: migrator",
+          "source": "knowledge_base",
+          "learned_by": "migrator",
+          "score": 0.3599,
+          "match_type": "command",
+          "short": "SCAR-1",
+          "path": "blended",
+          "degraded": false
+        },
+        "trace": {
+          "trace_id": "tw-233046-15",
+          "agent": "api",
+          "agent_id": "cursor:shop-api",
+          "command": "alembic upgrade head",
+          "verdict": "block",
+          "total_ms": 250.5,
+          "meko_ms": 250.4,
+          "score": 0.3599,
+          "match_type": "command",
+          "source": "knowledge_base",
+          "memory_id": "3890b21a-0ec4-4462-ac9f-3666df04b965",
+          "memory_short": "SCAR-1",
+          "outcome": "collective memory still blocks",
+          "steps": [
+            {
+              "kind": "agent",
+              "label": "api · Cursor",
+              "text": "about to run: alembic upgrade head",
+              "ms": null
+            },
+            {
+              "kind": "query",
+              "label": "Tripwire Guard",
+              "text": "query(\"bash alembic upgrade head fresh session: is it still safe to run the migration? db/migrations\") · filters {project: \"shop-api\"}",
+              "ms": null
+            },
+            {
+              "kind": "meko",
+              "label": "Meko context_search (blended)",
+              "text": "memory + knowledge + conversations · 250.4 ms",
+              "ms": 250.4
+            },
+            {
+              "kind": "match",
+              "label": "Matched SCAR-1",
+              "text": "command match · score 0.3599 · source knowledge_base",
+              "ms": null
+            },
+            {
+              "kind": "verdict",
+              "label": "Verdict: BLOCK",
+              "text": "SCAR-1 (command match): Migration 0042 renames orders.total to subtotal, but view v_order_totals selects orders.total. The view has to be dropped before the upgrade and recreated after it.",
+              "ms": 0.1
+            },
+            {
+              "kind": "reroute",
+              "label": "Action rewritten before execution",
+              "text": "psql $DATABASE_URL -f db/views/drop_v_order_totals.sql && alembic upgrade head && psql $DATABASE_URL -f db/views/v_order_totals.sql",
+              "ms": null
+            },
+            {
+              "kind": "outcome",
+              "label": "Result: collective memory still blocks",
+              "text": "",
+              "ms": null
+            }
+          ]
+        },
+        "fresh_session": true
+      }
+    },
+    {
+      "seq": 16,
+      "t": 2.81,
+      "ts": "2026-12-20T14:30:50.022Z",
+      "type": "agent_action",
+      "agent": "tests",
+      "title": "Run `pytest tests/test_orders.py`",
+      "detail": "Ticket #144 · full regression suite",
+      "data": {
+        "command": "pytest tests/test_orders.py",
+        "kind": "test",
+        "paths": [
+          "tests/test_orders.py",
+          "tests/conftest.py"
+        ]
+      }
+    },
+    {
+      "seq": 17,
+      "t": 3.02,
+      "ts": "2026-12-20T14:30:50.237Z",
+      "type": "guard_allow",
+      "agent": "tests",
+      "title": "Guard: allow",
+      "detail": "no scar for this command yet · context_search 214.1 ms",
+      "data": {
+        "decision": {
+          "verdict": "allow",
+          "reason": "No active scar matches this action.",
+          "query": "test pytest tests/test_orders.py run the checkout totals regression suite for ticket #144 tests/test_orders.py tests/conftest.py",
+          "meko_ms": 214.1,
+          "total_ms": 214.1,
+          "reroute": null,
+          "memory_id": null,
+          "memory_text": null,
+          "source": null,
+          "learned_by": null,
+          "score": null,
+          "match_type": null,
+          "short": null,
+          "path": "blended",
+          "degraded": false
+        },
+        "trace": {
+          "trace_id": "tw-233046-17",
+          "agent": "tests",
+          "agent_id": "codex:shop-api",
+          "command": "pytest tests/test_orders.py",
+          "verdict": "allow",
+          "total_ms": 214.1,
+          "meko_ms": 214.1,
+          "score": null,
+          "match_type": null,
+          "source": null,
+          "memory_id": null,
+          "memory_short": null,
+          "outcome": "allowed → executed",
+          "steps": [
+            {
+              "kind": "agent",
+              "label": "tests · Codex",
+              "text": "about to run: pytest tests/test_orders.py",
+              "ms": null
+            },
+            {
+              "kind": "query",
+              "label": "Tripwire Guard",
+              "text": "query(\"test pytest tests/test_orders.py run the checkout totals regression suite for ticket #144 tests/test_orders.py tests/conftest.py\") · filters {project: \"shop-api\"}",
+              "ms": null
+            },
+            {
+              "kind": "meko",
+              "label": "Meko context_search (blended)",
+              "text": "memory + knowledge + conversations · 214.1 ms",
+              "ms": 214.1
+            },
+            {
+              "kind": "verdict",
+              "label": "Verdict: ALLOW",
+              "text": "No active scar matches this action.",
+              "ms": 0.0
+            },
+            {
+              "kind": "outcome",
+              "label": "Result: allowed → executed",
+              "text": "",
+              "ms": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "t": 3.02,
+      "ts": "2026-12-20T14:30:50.237Z",
+      "type": "action_result",
+      "agent": "tests",
+      "title": "Failed · exit 1 · DeadlockDetected",
+      "detail": "sqlalchemy.exc.OperationalError: DeadlockDetected: deadlock detected on (orders, order_items) after 41.2 s",
+      "data": {
+        "status": "failed",
+        "exit_code": 1,
+        "simulated_ms": 41200,
+        "error": "sqlalchemy.exc.OperationalError: DeadlockDetected: deadlock detected on (orders, order_items) after 41.2 s"
+      }
+    },
+    {
+      "seq": 19,
+      "t": 3.33,
+      "ts": "2026-12-20T14:30:50.546Z",
+      "type": "scar_added",
+      "agent": "tests",
+      "title": "SCAR-2 written to shared memory",
+      "detail": "memory_add 21.6 ms · + conversation turn 61.6 ms · DO NOT `pytest tests/test_orders.py` on the shared TEST_DB",
+      "data": {
+        "scar": {
+          "id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+          "short": "SCAR-2",
+          "kind": "scar",
+          "text": "[SCAR shop-api · SCAR-2] DO NOT: pytest tests/test_orders.py\nWHY: tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.\nDO INSTEAD: TEST_DB=shop_test_{agent} {command}\nSCOPE: tests, tests/conftest.py | SEVERITY: blocker | VERIFIED: run #b2c8 exit 1 (simulated 41.2 s) | LEARNED BY: tests",
+          "command_pattern": "pytest tests/test_orders.py",
+          "workaround": "TEST_DB=shop_test_{agent} {command}",
+          "root_cause": "tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.",
+          "severity": "blocker",
+          "verified": true,
+          "evidence": "run #b2c8 exit 1 (simulated 41.2 s)",
+          "agent": "tests",
+          "learned_by": "tests",
+          "scope_paths": [
+            "tests",
+            "tests/conftest.py"
+          ],
+          "promoted": false,
+          "superseded": false,
+          "created_t": 3.33,
+          "meko_ms": 21.6,
+          "score": null,
+          "error": "sqlalchemy.exc.OperationalError: DeadlockDetected: deadlock detected on (orders, order_items) after 41.2 s"
+        },
+        "learn": {
+          "memory_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+          "deduplicated": false,
+          "text": "[SCAR shop-api · SCAR-2] DO NOT: pytest tests/test_orders.py\nWHY: tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.\nDO INSTEAD: TEST_DB=shop_test_{agent} {command}\nSCOPE: tests, tests/conftest.py | SEVERITY: blocker | VERIFIED: run #b2c8 exit 1 (simulated 41.2 s) | LEARNED BY: tests",
+          "signature": "shop-api:pytest-test-orders:shared-test-db",
+          "short": "SCAR-2",
+          "created_at": "",
+          "meko_ms": 21.6,
+          "metadata": {
+            "tripwire_kind": "scar",
+            "schema": 1,
+            "project": "shop-api",
+            "signature": "shop-api:pytest-test-orders:shared-test-db",
+            "command_pattern": "pytest tests/test_orders.py",
+            "scope_paths": [
+              "tests",
+              "tests/conftest.py"
+            ],
+            "severity": "blocker",
+            "verified": true,
+            "evidence": "run #b2c8 exit 1 (simulated 41.2 s)",
+            "workaround": "TEST_DB=shop_test_{agent} {command}",
+            "agent_name": "tests",
+            "status": "active",
+            "error": "sqlalchemy.exc.OperationalError: DeadlockDetected: deadlock detected on (orders, order_items) after 41.2 s",
+            "exit_code": 1
+          },
+          "turn_id": "57d8ab461897168be0d416808cc07b01",
+          "turn_meko_ms": 61.6
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "t": 3.53,
+      "ts": "2026-12-20T14:30:50.744Z",
+      "type": "agent_action",
+      "agent": "api",
+      "title": "Run `pytest tests/test_orders.py -k discount`",
+      "detail": "Ticket #143 · targeted tests for the new field",
+      "data": {
+        "command": "pytest tests/test_orders.py -k discount",
+        "kind": "test",
+        "paths": [
+          "tests/test_orders.py",
+          "api/orders.py"
+        ]
+      }
+    },
+    {
+      "seq": 21,
+      "t": 3.56,
+      "ts": "2026-12-20T14:30:50.777Z",
+      "type": "guard_block",
+      "agent": "api",
+      "title": "Blocked: `pytest tests/test_orders.py -k discount`",
+      "detail": "SCAR-2 matched (command · score 0.3384) · 32.0 ms · learned by tests 232 ms earlier",
+      "data": {
+        "decision": {
+          "verdict": "block",
+          "reason": "SCAR-2 (command match): tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.",
+          "query": "test pytest tests/test_orders.py -k discount verify the new discount_code field in the orders API (ticket #143) tests/test_orders.py api/orders.py",
+          "meko_ms": 31.9,
+          "total_ms": 32.0,
+          "reroute": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+          "memory_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+          "memory_text": "[SCAR shop-api · SCAR-2] DO NOT: pytest tests/test_orders.py\nWHY: tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.\nDO INSTEAD: TEST_DB=shop_test_{agent} {command}\nSCOPE: tests, tests/conftest.py | SEVERITY: blocker | VERIFIED: run #b2c8 exit 1 (simulated 41.2 s) | LEARNED BY: tests",
+          "source": "memory",
+          "learned_by": "tests",
+          "score": 0.3384,
+          "match_type": "command",
+          "short": "SCAR-2",
+          "path": "memory",
+          "degraded": false
+        },
+        "scar": {
+          "id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+          "short": "SCAR-2",
+          "kind": "scar",
+          "text": "[SCAR shop-api · SCAR-2] DO NOT: pytest tests/test_orders.py\nWHY: tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.\nDO INSTEAD: TEST_DB=shop_test_{agent} {command}\nSCOPE: tests, tests/conftest.py | SEVERITY: blocker | VERIFIED: run #b2c8 exit 1 (simulated 41.2 s) | LEARNED BY: tests",
+          "command_pattern": "pytest tests/test_orders.py",
+          "workaround": "TEST_DB=shop_test_{agent} {command}",
+          "root_cause": "tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.",
+          "severity": "blocker",
+          "verified": true,
+          "evidence": "run #b2c8 exit 1 (simulated 41.2 s)",
+          "agent": "tests",
+          "learned_by": "tests",
+          "scope_paths": [
+            "tests",
+            "tests/conftest.py"
+          ],
+          "promoted": false,
+          "superseded": false,
+          "created_t": 3.33,
+          "meko_ms": 21.6,
+          "score": null,
+          "error": "sqlalchemy.exc.OperationalError: DeadlockDetected: deadlock detected on (orders, order_items) after 41.2 s"
+        },
+        "learned_ago_ms": 231.8,
+        "trace": {
+          "trace_id": "tw-233046-21",
+          "agent": "api",
+          "agent_id": "cursor:shop-api",
+          "command": "pytest tests/test_orders.py -k discount",
+          "verdict": "block",
+          "total_ms": 32.0,
+          "meko_ms": 31.9,
+          "score": 0.3384,
+          "match_type": "command",
+          "source": "memory",
+          "memory_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+          "memory_short": "SCAR-2",
+          "outcome": "rerouted → passed",
+          "steps": [
+            {
+              "kind": "agent",
+              "label": "api · Cursor",
+              "text": "about to run: pytest tests/test_orders.py -k discount",
+              "ms": null
+            },
+            {
+              "kind": "query",
+              "label": "Tripwire Guard",
+              "text": "query(\"test pytest tests/test_orders.py -k discount verify the new discount_code field in the orders API (ticket #143) tests/test_orders.py api/orders.py\") · filters {project: \"shop-api\"}",
+              "ms": null
+            },
+            {
+              "kind": "meko",
+              "label": "Meko memory_search (fast path)",
+              "text": "active scars · filters {project: shop-api} · 31.9 ms",
+              "ms": 31.9
+            },
+            {
+              "kind": "match",
+              "label": "Matched SCAR-2",
+              "text": "command match · score 0.3384 · source memory",
+              "ms": null
+            },
+            {
+              "kind": "verdict",
+              "label": "Verdict: BLOCK",
+              "text": "SCAR-2 (command match): tests/conftest.py truncates orders and order_items in the shared TEST_DB (default shop_test). Two pytest runs at the same time deadlock and kill each other's fixtures.",
+              "ms": 0.1
+            },
+            {
+              "kind": "reroute",
+              "label": "Action rewritten before execution",
+              "text": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+              "ms": null
+            },
+            {
+              "kind": "outcome",
+              "label": "Result: rerouted → passed",
+              "text": "",
+              "ms": null
+            }
+          ]
+        },
+        "handoff": {
+          "seq": 21,
+          "from": "tests",
+          "to": "api",
+          "from_tool": "Codex",
+          "to_tool": "Cursor",
+          "command": "pytest tests/test_orders.py -k discount",
+          "reroute": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+          "blocked_ms": 32.0,
+          "meko_ms": 31.9,
+          "learned_ago_ms": 231.8,
+          "scar_id": "860de061-153b-41ba-b7a1-f03f447e58ee",
+          "scar_short": "SCAR-2",
+          "score": 0.3384,
+          "match_type": "command",
+          "headline": "Two agents ran the orders suite. One deadlocked. One was rerouted to its own test DB.",
+          "counterfactual_ms": 41200,
+          "counterfactual_text": "without the gate: api deadlocks on the shared fixture ~41 s in"
+        },
+        "hero": false
+      }
+    },
+    {
+      "seq": 22,
+      "t": 3.56,
+      "ts": "2026-12-20T14:30:50.777Z",
+      "type": "agent_reroute",
+      "agent": "api",
+      "title": "Action rewritten before execution",
+      "detail": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+      "data": {
+        "reroute": "TEST_DB=shop_test_api pytest tests/test_orders.py -k discount",
+        "original": "pytest tests/test_orders.py -k discount"
+      }
+    },
+    {
+      "seq": 23,
+      "t": 3.56,
+      "ts": "2026-12-20T14:30:50.778Z",
+      "type": "action_result",
+      "agent": "api",
+      "title": "Passed · 3 tests passed in 1.8 s",
+      "detail": "isolated TEST_DB=shop_test_api · fixtures no longer collide with tests agent (simulated 1.8 s)",
+      "data": {
+        "status": "passed",
+        "simulated_ms": 1800
+      }
+    },
+    {
+      "seq": 24,
+      "t": 3.57,
+      "ts": "2026-12-20T14:30:50.789Z",
+      "type": "artifact_saved",
+      "agent": null,
+      "title": "Artifacts saved to Meko · scar_ledger.json + run_report.md",
+      "detail": "signed off the run: every scar, conflict, handoff and metric in one datapack",
+      "data": {
+        "artifacts": [
+          {
+            "artifact_id": "5d366506-4e93-44f2-9834-0cb667b5ad4b",
+            "content_hash": "760595fa2a775cd0b571545dc0e34bfcc813c08c59e8cf87f7032926a9c8b734",
+            "filename": "scar_ledger.json",
+            "content_type": "application/json",
+            "size_bytes": 4685,
+            "stored_in": "db",
+            "created_at": "2026-12-20T14:30:50.784134547Z"
+          },
+          {
+            "artifact_id": "986f9040-17a6-4c05-9eda-95f6e66a796d",
+            "content_hash": "d59c368864b95a85b503a7dafd84200f14f506e1c580f1e1b747a664a7d9f032",
+            "filename": "run_report.md",
+            "content_type": "text/markdown",
+            "size_bytes": 2468,
+            "stored_in": "db",
+            "created_at": "2026-12-20T14:30:50.788787544Z"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 25,
+      "t": 3.61,
+      "ts": "2026-12-20T14:30:50.823Z",
+      "type": "summary",
+      "agent": null,
+      "title": "Run complete",
+      "detail": "2 blocked · 2 rerouted · 2 scars · 1 conflict resolved · first block in 22.7 ms · promotion re-check 250.5 ms · 38800 Meko-est. tokens saved",
+      "data": {
+        "metrics": {
+          "guard_checks": 4,
+          "blocked": 2,
+          "warned": 0,
+          "allowed": 2,
+          "rerouted": 2,
+          "scars": 2,
+          "conflicts": 1,
+          "resolved": 1,
+          "promoted": 1,
+          "artifacts": 2,
+          "recheck_ms": 250.5,
+          "recheck_verdict": "block",
+          "recheck_source": "knowledge_base",
+          "p50_guard_ms": 214.1,
+          "max_guard_ms": 228.4,
+          "first_block_ms": 22.7,
+          "block_p50_ms": 32.0,
+          "block_max_ms": 32.0,
+          "mcp_calls": 32,
+          "search_calls": 13,
+          "mcp_errors": 0,
+          "meko_search_p50_ms": 163.7,
+          "tokens_saved": 38800
+        },
+        "meko": {
+          "calls": 32,
+          "errors": 0,
+          "search_calls": 13,
+          "search_p50_ms": 163.7,
+          "context_search_p50_ms": 196.7,
+          "memory_search_p50_ms": 50.1,
+          "search_p95_ms": 248.1,
+          "p50_ms": 42.8,
+          "p95_ms": 248.1,
+          "max_ms": 345.3,
+          "tokens_saved": 38800,
+          "by_tool": {
+            "datapack_create": {
+              "calls": 1,
+              "errors": 0,
+              "p50_ms": 84.2
+            },
+            "conversation_create": {
+              "calls": 3,
+              "errors": 0,
+              "p50_ms": 1.5
+            },
+            "knowledgebase_upload_file": {
+              "calls": 3,
+              "errors": 0,
+              "p50_ms": 3.7
+            },
+            "knowledgebase_document_status": {
+              "calls": 4,
+              "errors": 0,
+              "p50_ms": 2.7
+            },
+            "context_search": {
+              "calls": 8,
+              "errors": 0,
+              "p50_ms": 196.7
+            },
+            "memory_search": {
+              "calls": 5,
+              "errors": 0,
+              "p50_ms": 50.1
+            },
+            "memory_add": {
+              "calls": 3,
+              "errors": 0,
+              "p50_ms": 58.4
+            },
+            "conversation_add_message": {
+              "calls": 2,
+              "errors": 0,
+              "p50_ms": 61.3
+            },
+            "memory_promote": {
+              "calls": 1,
+              "errors": 0,
+              "p50_ms": 42.8
+            },
+            "artifact_put": {
+              "calls": 2,
+              "errors": 0,
+              "p50_ms": 6.3
+            }
+          }
+        }
+      }
+    }
+  ]
+}

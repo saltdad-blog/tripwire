@@ -1,0 +1,608 @@
+{
+  "summary": {
+    "calls": 32,
+    "errors": 0,
+    "search_calls": 13,
+    "search_p50_ms": 163.7,
+    "context_search_p50_ms": 196.7,
+    "memory_search_p50_ms": 50.1,
+    "search_p95_ms": 248.1,
+    "p50_ms": 42.8,
+    "p95_ms": 248.1,
+    "max_ms": 345.3,
+    "tokens_saved": 38800,
+    "by_tool": {
+      "datapack_create": {
+        "calls": 1,
+        "errors": 0,
+        "p50_ms": 84.2
+      },
+      "conversation_create": {
+        "calls": 3,
+        "errors": 0,
+        "p50_ms": 1.5
+      },
+      "knowledgebase_upload_file": {
+        "calls": 3,
+        "errors": 0,
+        "p50_ms": 3.7
+      },
+      "knowledgebase_document_status": {
+        "calls": 4,
+        "errors": 0,
+        "p50_ms": 2.7
+      },
+      "context_search": {
+        "calls": 8,
+        "errors": 0,
+        "p50_ms": 196.7
+      },
+      "memory_search": {
+        "calls": 5,
+        "errors": 0,
+        "p50_ms": 50.1
+      },
+      "memory_add": {
+        "calls": 3,
+        "errors": 0,
+        "p50_ms": 58.4
+      },
+      "conversation_add_message": {
+        "calls": 2,
+        "errors": 0,
+        "p50_ms": 61.3
+      },
+      "memory_promote": {
+        "calls": 1,
+        "errors": 0,
+        "p50_ms": 42.8
+      },
+      "artifact_put": {
+        "calls": 2,
+        "errors": 0,
+        "p50_ms": 6.3
+      }
+    }
+  },
+  "recent": [
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:50.788649144Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 427,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 0,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "artifact_put"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:50.780768102Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 426,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 4,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "artifact_put"
+    },
+    {
+      "agent_id": "cursor:shop-api",
+      "at": "2026-12-20T14:30:50.74577504Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 425,
+      "kb_n": 0,
+      "memory_n": 2,
+      "ms": 30,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "memory_search",
+          "ms": 29,
+          "n": 2,
+          "ids": [
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b",
+            "860de061-153b-41ba-b7a1-f03f447e58ee"
+          ]
+        }
+      ],
+      "tool": "memory_search"
+    },
+    {
+      "agent_id": "codex:shop-api",
+      "at": "2026-12-20T14:30:50.548930397Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 424,
+      "kb_n": 2,
+      "memory_n": 2,
+      "ms": 194,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 13,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 72,
+          "n": 2,
+          "ids": [
+            "860de061-153b-41ba-b7a1-f03f447e58ee",
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+          ]
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 192,
+          "n": 2
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "codex:shop-api",
+      "at": "2026-12-20T14:30:50.485902443Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 423,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 0,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "conversation_add_message"
+    },
+    {
+      "agent_id": "codex:shop-api",
+      "at": "2026-12-20T14:30:50.464524161Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 422,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 19,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "memory_add"
+    },
+    {
+      "agent_id": "codex:shop-api",
+      "at": "2026-12-20T14:30:50.239661396Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 421,
+      "kb_n": 2,
+      "memory_n": 1,
+      "ms": 222,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 32,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 87,
+          "n": 1,
+          "ids": [
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+          ]
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 221,
+          "n": 2
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "codex:shop-api",
+      "at": "2026-12-20T14:30:50.074095309Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 420,
+      "kb_n": 1,
+      "memory_n": 1,
+      "ms": 161,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 22,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 61,
+          "n": 1,
+          "ids": [
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+          ]
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 161,
+          "n": 1
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "codex:shop-api",
+      "at": "2026-12-20T14:30:50.024826136Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 419,
+      "kb_n": 0,
+      "memory_n": 1,
+      "ms": 47,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "memory_search",
+          "ms": 47,
+          "n": 1,
+          "ids": [
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+          ]
+        }
+      ],
+      "tool": "memory_search"
+    },
+    {
+      "agent_id": "cursor:shop-api",
+      "at": "2026-12-20T14:30:49.837177016Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 418,
+      "kb_n": 2,
+      "memory_n": 1,
+      "ms": 183,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 30,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 52,
+          "n": 1,
+          "ids": [
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+          ]
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 182,
+          "n": 2
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "cursor:shop-api",
+      "at": "2026-12-20T14:30:49.77227172Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 417,
+      "kb_n": 0,
+      "memory_n": 1,
+      "ms": 60,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "memory_search",
+          "ms": 60,
+          "n": 1,
+          "ids": [
+            "99297ee2-b932-4a7f-b154-1d8ec3f91d6b"
+          ]
+        }
+      ],
+      "tool": "memory_search"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:49.716132446Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 416,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 53,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "memory_add"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:49.670746878Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 415,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 38,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "memory_promote"
+    },
+    {
+      "agent_id": "cursor:shop-api",
+      "at": "2026-12-20T14:30:49.646649102Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 414,
+      "kb_n": 0,
+      "memory_n": 1,
+      "ms": 20,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "memory_search",
+          "ms": 20,
+          "n": 1,
+          "ids": [
+            "3890b21a-0ec4-4462-ac9f-3666df04b965"
+          ]
+        }
+      ],
+      "tool": "memory_search"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:49.380822386Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 413,
+      "kb_n": 2,
+      "memory_n": 1,
+      "ms": 259,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 44,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 85,
+          "n": 1,
+          "ids": [
+            "3890b21a-0ec4-4462-ac9f-3666df04b965"
+          ]
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 257,
+          "n": 2
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:49.354012016Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 412,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 22,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "conversation_add_message"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.997280995Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 411,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 340,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "memory_add"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.822061294Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 410,
+      "kb_n": 2,
+      "memory_n": 0,
+      "ms": 172,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 14,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 68,
+          "n": 0
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 172,
+          "n": 2
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.670472288Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 409,
+      "kb_n": 2,
+      "memory_n": 0,
+      "ms": 149,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 10,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 48,
+          "n": 0
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 148,
+          "n": 2
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.593018162Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 408,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 76,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "memory_search",
+          "ms": 75,
+          "n": 0
+        }
+      ],
+      "tool": "memory_search"
+    },
+    {
+      "agent_id": "cursor:shop-api",
+      "at": "2026-12-20T14:30:48.344670582Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 407,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 246,
+      "ok": true,
+      "read_only": true,
+      "steps": [
+        {
+          "step": "conversation_search",
+          "ms": 27,
+          "n": 0
+        },
+        {
+          "step": "memory_search",
+          "ms": 64,
+          "n": 0
+        },
+        {
+          "step": "knowledge_base_search",
+          "ms": 246,
+          "n": 0
+        }
+      ],
+      "tool": "context_search"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.342674559Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 406,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 0,
+      "ok": true,
+      "read_only": true,
+      "steps": [],
+      "tool": "knowledgebase_document_status"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.08810437Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 405,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 1,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "knowledgebase_upload_file"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:48.084816995Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 404,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 0,
+      "ok": true,
+      "read_only": true,
+      "steps": [],
+      "tool": "knowledgebase_document_status"
+    },
+    {
+      "agent_id": "claude_code:shop-api",
+      "at": "2026-12-20T14:30:47.831601638Z",
+      "conversation_n": 0,
+      "error_code": "",
+      "id": 403,
+      "kb_n": 0,
+      "memory_n": 0,
+      "ms": 1,
+      "ok": true,
+      "read_only": false,
+      "steps": [],
+      "tool": "knowledgebase_upload_file"
+    }
+  ],
+  "usage_calls": 32,
+  "usage_errors": 0
+}
